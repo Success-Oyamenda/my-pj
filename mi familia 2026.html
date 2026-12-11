@@ -1,0 +1,1350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merry Christmas Mi Familia — 2026 Wrapped &amp; 2027 Vision</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" type="image/jpeg" href="FA.jpg" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"
+      defer
+    ></script>
+
+    <style>
+      :root {
+        --bg-current: hsl(9, 78%, 31%);
+        --gold: #f5c542;
+        --gold-soft: rgba(245, 197, 66, 0.25);
+        --text-main: #ffffff;
+        --text-muted: rgba(255, 255, 255, 0.82);
+        --card-bg: rgba(255, 255, 255, 0.06);
+        --card-border: rgba(255, 255, 255, 0.14);
+        --spring: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--bg-current);
+        color: var(--text-main);
+        overflow-x: hidden;
+        transition: background-color 0.9s ease;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      .display-font {
+        font-family: "Syne", sans-serif;
+        letter-spacing: -0.02em;
+      }
+
+      /* ================= SNOW CANVAS ================= */
+      #snow-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      /* ================= FLOATING AUDIO CONTROL ================= */
+      .audio-pill {
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        z-index: 90;
+        background: rgba(10, 20, 17, 0.85);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--card-border);
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .audio-pill:hover {
+        border-color: var(--gold);
+        transform: scale(1.04);
+      }
+
+      .eq-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 12px;
+      }
+
+      .eq-bars span {
+        width: 3px;
+        background: var(--gold);
+        border-radius: 2px;
+        height: 4px;
+      }
+
+      .audio-pill.playing .eq-bars span {
+        animation: eqBounce 0.7s infinite alternate ease-in-out;
+      }
+      .audio-pill.playing .eq-bars span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .audio-pill.playing .eq-bars span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes eqBounce {
+        0% {
+          height: 3px;
+        }
+        100% {
+          height: 12px;
+        }
+      }
+
+      /* ================= OPTION B: INTERACTIVE TREE GATEWAY ================= */
+      #tree-gateway {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #000000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+        padding: 20px 20px 28px;
+        transition:
+          opacity 0.75s var(--spring),
+          transform 0.75s var(--spring),
+          visibility 0.75s;
+      }
+
+      #tree-gateway.unlocked {
+        opacity: 0;
+        transform: scale(1.05);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .tree-showcase-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-height: 68vh;
+        position: relative;
+        z-index: 2;
+      }
+
+      .tree-bg-img {
+        max-width: 100%;
+        max-height: 66vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 24px;
+        border: 6px solid #f8d36c73;
+        filter: brightness(0.99) drop-shadow(0 0 24px rgba(245, 197, 66, 0.28));
+        transition:
+          filter 0.8s ease,
+          transform 0.8s var(--spring);
+        pointer-events: none;
+      }
+
+      #tree-gateway.lighting .tree-bg-img {
+        filter: brightness(1.1) drop-shadow(0 0 50px rgba(245, 197, 66, 0.8));
+        transform: scale(1.04);
+      }
+
+      .gateway-overlay {
+        position: relative;
+        z-index: 10;
+        background: rgba(12, 16, 255, 0.06);
+        backdrop-filter: blur(12px);
+        padding: 20px 24px;
+        border-radius: 24px;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      }
+
+      .gateway-sub {
+        color: var(--gold);
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .gateway-title {
+        font-size: clamp(1.55rem, 4vw, 2.2rem);
+        color: #fff;
+        margin-bottom: 24px;
+      }
+
+      .start-btn {
+        position: relative;
+        z-index: 20;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 16px 28px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(
+          135deg,
+          #ffe38a 0%,
+          #f5c542 55%,
+          #df9b16 100%
+        );
+        color: #07140f;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.05rem;
+        cursor: pointer;
+        touch-action: manipulation;
+        box-shadow: 0 0 32px rgba(245, 197, 66, 0.55);
+        animation: btnPulse 2.2s infinite ease-in-out;
+        transition: transform 0.25s var(--spring);
+      }
+
+      .start-btn:hover,
+      .start-btn:active {
+        transform: scale(1.04);
+      }
+
+      @keyframes btnPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 22px rgba(245, 197, 66, 0.45);
+        }
+        50% {
+          box-shadow: 0 0 42px rgba(245, 197, 66, 0.85);
+        }
+      }
+
+      /* ================= LAYOUT & WRAPPED SECTIONS ================= */
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      section {
+        padding: 90px 0;
+        position: relative;
+      }
+
+      /* ================= KINETIC TEXT REVEALS ================= */
+      .mask-line {
+        overflow: hidden;
+        display: block;
+      }
+
+      .mask-inner {
+        display: block;
+        transform: translateY(110%);
+        opacity: 0;
+        transition:
+          transform 0.85s var(--spring),
+          opacity 0.85s var(--spring);
+      }
+
+      .revealed .mask-inner {
+        transform: translateY(0%);
+        opacity: 1;
+      }
+
+      .delay-1 {
+        transition-delay: 0.12s;
+      }
+      .delay-2 {
+        transition-delay: 0.25s;
+      }
+      .delay-3 {
+        transition-delay: 0.4s;
+      }
+
+      /* ================= HERO SECTION ================= */
+      .hero {
+        min-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding-top: 110px;
+      }
+
+      .wrapped-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: var(--gold-soft);
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 22px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.6rem, 7vw, 4.8rem);
+        line-height: 1.05;
+        margin-bottom: 14px;
+      }
+
+      .gold-gradient {
+        background: linear-gradient(
+          135deg,
+          #fff3b0 0%,
+          #f5c542 50%,
+          #e09f1f 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-sub {
+        font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 32px;
+      }
+
+      .hero-story-box {
+        max-width: 680px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        backdrop-filter: blur(14px);
+        padding: 28px 32px;
+        border-radius: 24px;
+        font-size: 1.08rem;
+        color: var(--text-muted);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero-story-box strong {
+        color: #fff;
+      }
+
+      .scroll-cue {
+        margin-top: 42px;
+        font-size: 0.85rem;
+        color: var(--gold);
+        opacity: 0.85;
+        animation: floatY 2s infinite ease-in-out;
+      }
+
+      @keyframes floatY {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(7px);
+        }
+      }
+
+      /* ================= SECTION HEADERS ================= */
+      .section-header {
+        text-align: center;
+        margin-bottom: 54px;
+      }
+
+      .section-header h2 {
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        margin-bottom: 10px;
+      }
+
+      .section-header p {
+        color: var(--text-muted);
+        max-width: 580px;
+        margin: 0 auto;
+      }
+
+      /* ================= FAMILY MEMBER GRAPHIC CARDS (6 MEMBERS) ================= */
+      .family-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 32px;
+      }
+
+      .member-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 26px;
+        padding: 20px;
+        backdrop-filter: blur(16px);
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 5.45s var(--spring),
+          border-color 0.3s ease,
+          box-shadow 0.45s var(--spring);
+        opacity: 0;
+        transform: translateY(40px) scale(0.97);
+      }
+
+      .member-card.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .member-card:hover {
+        border-color: var(--gold);
+        box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+        transform: translateY(-6px);
+      }
+
+      .graphic-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 2px solid rgba(245, 197, 66, 0.45);
+        margin-bottom: 18px;
+        background: #111;
+      }
+
+      .graphic-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s var(--spring);
+      }
+
+      .member-card:hover .graphic-frame img {
+        transform: scale(1.04);
+      }
+
+      .graphic-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          115deg,
+          transparent 20%,
+          rgba(255, 255, 255, 0.22) 45%,
+          rgba(245, 197, 66, 0.25) 50%,
+          transparent 75%
+        );
+        transform: translateX(-120%);
+        transition: transform 0.8s ease;
+        pointer-events: none;
+      }
+
+      .member-card:hover .graphic-frame::after {
+        transform: translateX(120%);
+      }
+
+      .xmas-corner-icon {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(8, 16, 14, 0.84);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(245, 197, 66, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+        z-index: 3;
+        animation: iconFloat 3s ease-in-out infinite;
+      }
+
+      @keyframes iconFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-3px) rotate(6deg);
+        }
+      }
+
+      .role-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(8, 16, 14, 0.82);
+        backdrop-filter: blur(8px);
+        color: var(--gold);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(245, 197, 66, 0.4);
+      }
+
+      .member-name {
+        font-size: 1.45rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: #fff;
+      }
+
+      .achievement-list {
+        list-style: none;
+        margin-bottom: 18px;
+        flex-grow: 1;
+      }
+
+      .achievement-list li {
+        position: relative;
+        padding-left: 22px;
+        margin-bottom: 8px;
+        font-size: 0.94rem;
+        color: var(--text-muted);
+      }
+
+      .achievement-list li::before {
+        content: "✦";
+        position: absolute;
+        left: 0;
+        color: var(--gold);
+        font-size: 0.85rem;
+      }
+
+      .gift-btn {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 14px;
+        border: 1px dashed var(--gold);
+        background: rgba(245, 197, 66, 0.1);
+        color: var(--gold);
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.25s ease;
+      }
+
+      .gift-btn:hover {
+        background: var(--gold);
+        color: #081410;
+      }
+
+      .gift-reveal {
+        display: none;
+        margin-top: 10px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(245, 197, 66, 0.16);
+        border: 1px solid rgba(245, 197, 66, 0.4);
+        font-size: 0.88rem;
+        color: #fff;
+        text-align: center;
+        animation: popIn 0.4s var(--spring);
+      }
+
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* ================= 2026 FAMILY SPEECH LETTER ================= */
+      .speech-card {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 1px solid rgba(245, 197, 66, 0.35);
+        border-radius: 28px;
+        padding: clamp(28px, 5vw, 52px);
+        position: relative;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      .quote-mark {
+        font-family: "Syne", sans-serif;
+        font-size: 4rem;
+        line-height: 1;
+        color: var(--gold);
+        opacity: 0.45;
+        margin-bottom: -15px;
+      }
+
+      .speech-text p {
+        font-size: 1.08rem;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+      }
+
+      .speech-text p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* ================= 2027 VISION, PRAYER & WISHES ================= */
+      .countdown-bar {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 48px;
+        flex-wrap: wrap;
+      }
+
+      .time-box {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        padding: 14px 20px;
+        min-width: 82px;
+        text-align: center;
+      }
+
+      .time-box span {
+        display: block;
+        font-family: "Syne", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--gold);
+        line-height: 1.1;
+      }
+
+      .time-box small {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+      }
+
+      .vision-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 48px;
+      }
+
+      .vision-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        padding: 28px;
+        backdrop-filter: blur(12px);
+      }
+
+      .vision-card h3 {
+        font-size: 1.35rem;
+        color: var(--gold);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .vision-card p,
+      .vision-card li {
+        color: var(--text-muted);
+        font-size: 0.98rem;
+      }
+
+      .vision-card ul {
+        list-style: none;
+      }
+
+      .vision-card ul li {
+        padding-left: 20px;
+        position: relative;
+        margin-bottom: 10px;
+      }
+
+      .vision-card ul li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--gold);
+      }
+
+      .celebrate-wrap {
+        text-align: center;
+        padding-bottom: 40px;
+      }
+
+      .celebrate-btn {
+        background: linear-gradient(135deg, #f5c542 0%, #e09f1f 100%);
+        color: #07130f;
+        border: none;
+        padding: 16px 34px;
+        border-radius: 999px;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.05rem;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(245, 197, 66, 0.35);
+        transition:
+          transform 0.25s var(--spring),
+          box-shadow 0.25s ease;
+      }
+
+      .celebrate-btn:hover {
+        transform: scale(1.06);
+        box-shadow: 0 16px 40px rgba(245, 197, 66, 0.55);
+      }
+
+      footer {
+        text-align: center;
+        padding: 28px 20px;
+        border-top: 1px solid var(--card-border);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- REPLACE SRC WITH YOUR OWN LOCAL MP3 (e.g., christmas.mp3) -->
+    <audio id="bg-music" loop preload="none">
+      <source src="Sound.m4a" type="audio/mpeg" />
+    </audio>
+
+    <button
+      type="button"
+      class="audio-pill"
+      id="audio-toggle"
+      onclick="toggleMusic()"
+      aria-label="Toggle Christmas Music"
+    >
+      <div class="eq-bars"><span></span><span></span><span></span></div>
+      <span id="audio-label">Play Music</span>
+    </button>
+
+    <!-- ================= OPTION B: INTERACTIVE TREE GATEWAY ================= -->
+    <div id="tree-gateway">
+      <div class="tree-showcase-wrap">
+        <img id="tree-photo" src="FA.jpg" class="tree-bg-img" />
+      </div>
+
+      <div class="gateway-overlay">
+        <p class="gateway-sub">2026 – 2027 MI FAMILIA Edition</p>
+        <h2
+          class="gateway-title display-font"
+          style="margin-bottom: 16px; font-size: clamp(1.35rem, 3.5vw, 1.85rem)"
+        >
+          Our Family Christmas Tree
+        </h2>
+        <button
+          type="button"
+          class="start-btn"
+          id="enter-btn"
+          onclick="enterExperience()"
+        >
+          <span>⭐</span>
+          <span>tap to open 2026 wrap</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= SECTION 1: HERO & OPENING WISH ================= -->
+    <section class="hero" data-bg="#061812">
+      <div class="container" id="hero-content">
+        <span class="wrapped-badge">🎄 2026 Family Wrapped</span>
+        <h1>
+          <span class="mask-line"
+            ><span class="mask-inner">Merry Christmas</span></span
+          >
+          <span class="mask-line"
+            ><span class="mask-inner delay-1 gold-gradient"
+              >Mi Familia</span
+            ></span
+          >
+        </h1>
+        <p class="hero-sub">
+          <span class="mask-line"
+            ><span class="mask-inner delay-2"
+              >And a prosperous New Year in advance.</span
+            ></span
+          >
+        </p>
+
+        <div class="hero-story-box mask-line">
+          <div class="mask-inner delay-3">
+            <p>
+              <strong>2026 was a bit of a heavy year</strong>, but to God be the
+              glory, we achieved a lot of things we have never achieved in
+              previous years.
+            </p>
+            <p style="margin-top: 12px; color: #f5c542; font-weight: 600">
+              Here are some of the wonderful things we achieved in 2026 ✨
+            </p>
+          </div>
+        </div>
+
+        <div class="scroll-cue">Scroll down to unwrap our 2026 ↓</div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: 6 FAMILY MEMBERS (5 CHILDREN + MOTHER) ================= -->
+    <section id="achievements" data-bg="#0c1324">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Achievement in 2026</h2>
+          <p>
+            Celebrating every victory, milestone, and blessing across our home
+            this year.
+          </p>
+        </div>
+
+        <div class="family-grid">
+          <!-- 1. LASTBORN -->
+          <article class="member-card">
+            <div class="graphic-frame">
+              <span class="role-tag">Lastborn</span>
+              <span class="xmas-corner-icon" title="Christmas Snowman">⛄</span>
+              <!-- REPLACE WITH LASTBORN GRAPHIC CARD PHOTO -->
+              <img src="PIC1.jpg" />
+            </div>
+            <h3 class="member-name">SUCCESS OYAMENDA</h3>
+            <ul class="achievement-list">
+              <li>Got 1000+ followers on LINKEDIN</li>
+              <li>Got my first laptop (Gift from mum)</li>
+              <li>Attended one of the biggest DEV event in arica.</li>
+            </ul>
+            <button type="button" class="gift-btn" onclick="revealGift(this)">
+              🎉Tap to celebrate him
+            </button>
+            <div class="gift-reveal">
+              🎉 <strong>2026</strong> Gave him his first
+              <strong>Laptop</strong> <br />
+              Thank u for celebrating with Him
+            </div>
+          </article>
+
+          <!-- 2. FOURTH BORN -->
+          <article class="member-card">
+            <div class="graphic-frame">
+              <span class="role-tag">4th Born</span>
+              <span class="xmas-corner-icon" title="Christmas Bell">🔔</span>
+              <!-- REPLACE WITH 4TH BORN GRAPHIC CARD PHOTO -->
+              <img src="BRO1.jpg" />
+            </div>
+            <h3 class="member-name">PRECIOUS OYAMENDA</h3>
+            <ul class="achievement-list">
+              <li>Got more clients on his solar business</li>
+              <li>Maintained a standard CGPA</li>
+              <li>became a finalist at Auchi Polytechnic</li>
+            </ul>
+            <button type="button" class="gift-btn" onclick="revealGift(this)">
+              🎉Tap to celebrate him
+            </button>
+            <div class="gift-reveal">
+              🎉 <strong>2026</strong> Made Him a <strong>Finalist</strong
+              ><br />
+              Thank u for celebrating with him
+            </div>
+          </article>
+
+          <!-- 3. MIDDLE BORN -->
+          <article class="member-card">
+            <div class="graphic-frame">
+              <span class="role-tag">Only Girl</span>
+              <span class="xmas-corner-icon" title="Christmas Tree">🎄</span>
+              <!-- REPLACE WITH MIDDLE BORN GRAPHIC CARD PHOTO -->
+              <img src="SIS.jpg" />
+            </div>
+            <h3 class="member-name">QUEEN RHODA</h3>
+            <ul class="achievement-list">
+              <li>Got a better CGPA</li>
+              <li>Got to her final year in Auchi Poly</li>
+              <li>started learning courses online</li>
+            </ul>
+            <button type="button" class="gift-btn" onclick="revealGift(this)">
+              🎉Tap to celebrate her
+            </button>
+            <div class="gift-reveal">
+              🎉 <strong>2026</strong> Made her a <strong>Finalist</strong>
+              <br />
+              Thank u for celebrating with her
+            </div>
+          </article>
+
+          <!-- 4. SECOND BORN -->
+          <article class="member-card">
+            <div class="graphic-frame">
+              <span class="role-tag">Second Born</span>
+              <span class="xmas-corner-icon" title="Christmas Candle">🎇</span>
+              <!-- REPLACE WITH 2ND BORN GRAPHIC CARD PHOTO -->
+              <img src="BRO2.jpg" />
+            </div>
+            <h3 class="member-name">SILAS OYAMENDA</h3>
+            <ul class="achievement-list">
+              <li>Finally got his HND certificate after a long wait</li>
+              <li>Got a BIGGER BETTER BODY</li>
+              <li>Showed up strongly for the family when it mattered most</li>
+            </ul>
+            <button type="button" class="gift-btn" onclick="revealGift(this)">
+              🎉Tap to celebrate him
+            </button>
+            <div class="gift-reveal">
+              🎉 <strong>2026</strong> Gave him his <strong>Certificate</strong>
+              <br />
+              Thank u for celebrating with Him
+            </div>
+          </article>
+
+          <!-- 5. FIRSTBORN -->
+          <article class="member-card">
+            <div class="graphic-frame">
+              <span class="role-tag">Firstborn</span>
+              <span class="xmas-corner-icon" title="Christmas Star">⭐</span>
+              <!-- REPLACE WITH FIRSTBORN GRAPHIC CARD PHOTO -->
+              <img src="BRO3.jpg" alt="Firstborn Graphic Card" />
+            </div>
+            <h3 class="member-name">MARVELOUS OYAMENDA</h3>
+            <ul class="achievement-list">
+              <li>Finished his ICAN exams</li>
+              <li>Became a Chartered Accountant</li>
+              <li>Finally became a Father to a beautiful Daughter</li>
+            </ul>
+            <button type="button" class="gift-btn" onclick="revealGift(this)">
+              🎉Tap to celebrate him
+            </button>
+            <div class="gift-reveal">
+              🎉 <strong>2026</strong> Made him a <strong>Father</strong><br />
+              Thank u for celebrating with Him
+            </div>
+          </article>
+
+          <!-- 6. MUM -->
+          <article
+            class="member-card"
+            style="border-color: rgba(245, 197, 66, 0.55)"
+          >
+            <div class="graphic-frame">
+              <span class="role-tag">👑 Super Mum</span>
+              <span class="xmas-corner-icon" title="Christmas Ribbon">🎀</span>
+              <!-- REPLACE WITH MUM GRAPHIC CARD PHOTO -->
+              <img src="MUM.jpg" alt="Mum Graphic Card" />
+            </div>
+            <h3 class="member-name">SWEET MUM</h3>
+            <ul class="achievement-list">
+              <li>
+                The prayer warrior, anchor, and backbone of our entire year
+              </li>
+              <li>Finally became a lovely GRANDMOTHER</li>
+              <li>Celebrated historic milestones alongside all 5 children</li>
+            </ul>
+            <button type="button" class="gift-btn" onclick="revealGift(this)">
+              🎉Tap to celebrate her
+            </button>
+            <div class="gift-reveal">
+              👑 <strong>2026:</strong> Made her a <strong>Grandmother</strong
+              ><br />
+              Thank u for celebrating with her
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: SHORT SPEECH OF HOW 2026 WENT ================= -->
+    <section id="speech" data-bg="#1f0b14">
+      <div class="container">
+        <div class="section-header">
+          <h2>How 2026 Went For Us</h2>
+          <p>A reflection on the journey we walked together.</p>
+        </div>
+
+        <div class="speech-card">
+          <div class="quote-mark">“</div>
+          <div class="speech-text">
+            <p>
+              Looking back at January 2026, none of us knew every twist and
+              weight the year would carry. There were moments that tested our
+              patience, stretched our strength, and required us to lean on God
+              and on one another like never before.
+            </p>
+            <p>
+              Yet, through every heavy day, love kept our home standing. Every
+              single one of us—from the lastborn to the firstborn, guided by
+              Mum's endless prayers and sacrifices—fought hard and came out with
+              victories we had never seen in previous years. We didn't just
+              survive 2026; we grew bigger, closer, wiser, and stronger as Mi
+              Familia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: 2027 PRAYER, HOPES & NEW YEAR WISHES ================= -->
+    <section id="vision-2027" data-bg="#071226">
+      <div class="container">
+        <div class="section-header">
+          <span class="wrapped-badge">✨ Stepping Into</span>
+          <h2
+            class="gold-gradient"
+            style="font-size: clamp(2.6rem, 6vw, 4.2rem)"
+          >
+            2027
+          </h2>
+          <p>Countdown to our biggest, brightest year yet.</p>
+        </div>
+
+        <div class="countdown-bar" id="countdown">
+          <div class="time-box">
+            <span id="cd-days">00</span><small>Days</small>
+          </div>
+          <div class="time-box">
+            <span id="cd-hours">00</span><small>Hours</small>
+          </div>
+          <div class="time-box">
+            <span id="cd-mins">00</span><small>Minutes</small>
+          </div>
+          <div class="time-box">
+            <span id="cd-secs">00</span><small>Seconds</small>
+          </div>
+        </div>
+
+        <div class="vision-grid">
+          <div class="vision-card">
+            <h3>🙏 Prayer for 2027</h3>
+            <p>
+              Lord, as we step into 2027, we commit our home into Your hands.
+              May Your peace guard our doors, Your favor open new chapters for
+              each and evry one of us, and for Mum, and Your protection keep us
+              whole in health, joy, and unity. None of us shall be missing, and
+              our testimonies shall multiply. each and every one of us shall get
+              what our heart desires Amen.
+            </p>
+          </div>
+
+          <div class="vision-card">
+            <h3>Achievements We Hope For</h3>
+            <ul>
+              <li>
+                Next-level academic and career breakthroughs for all of us
+              </li>
+              <li>Financial breakthroughs beyond measures</li>
+              <li>
+                Greater success, bigger platforms, and doors opening without
+                struggle
+              </li>
+              <li>
+                More family celebrations, travel, and unforgettable shared
+                moments
+              </li>
+              <li>
+                Good health, sound mind, and overflowing abundance in our home
+              </li>
+            </ul>
+          </div>
+
+          <div class="vision-card">
+            <h3>🥂 New Year Wishes</h3>
+            <p>
+              To Mi Familia: May 2027 reward every silent sacrifice you made in
+              2026. May laughter never cease in our house, may every dream we
+              whispered in prayer become reality we hold in our hands, and may
+              we always remain each other's biggest cheerleaders. Happy New Year
+              in advance!
+            </p>
+          </div>
+        </div>
+
+        <div class="celebrate-wrap">
+          <button
+            type="button"
+            class="celebrate-btn"
+            onclick="fireCelebration()"
+          >
+            🎉 Celebrate Mi Familia 2027!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with love for Mi Familia • Christmas 2026 &amp; New Year 2027
+    </footer>
+
+    <script>
+      var isPlaying = false;
+
+      function triggerConfetti(opts) {
+        try {
+          if (typeof confetti === "function") {
+            confetti(opts);
+          }
+        } catch (e) {}
+      }
+
+      function toggleMusic(forcePlay) {
+        var bgMusic = document.getElementById("bg-music");
+        var audioToggle = document.getElementById("audio-toggle");
+        var audioLabel = document.getElementById("audio-label");
+        if (!bgMusic) return;
+
+        try {
+          if (forcePlay === true || !isPlaying) {
+            var playPromise = bgMusic.play();
+            if (playPromise && typeof playPromise.then === "function") {
+              playPromise
+                .then(function () {
+                  isPlaying = true;
+                  audioToggle.classList.add("playing");
+                  audioLabel.textContent = "Playing";
+                })
+                .catch(function () {
+                  isPlaying = false;
+                });
+            } else {
+              isPlaying = true;
+              audioToggle.classList.add("playing");
+              audioLabel.textContent = "Playing";
+            }
+          } else {
+            bgMusic.pause();
+            isPlaying = false;
+            audioToggle.classList.remove("playing");
+            audioLabel.textContent = "Play Music";
+          }
+        } catch (e) {}
+      }
+
+      function enterExperience() {
+        var gateway = document.getElementById("tree-gateway");
+        var heroContent = document.getElementById("hero-content");
+
+        if (gateway) {
+          gateway.classList.add("lighting");
+        }
+
+        toggleMusic(true);
+        triggerConfetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+
+        setTimeout(function () {
+          if (gateway) {
+            gateway.classList.add("unlocked");
+            gateway.style.display = "none";
+          }
+          if (heroContent) {
+            heroContent.classList.add("revealed");
+          }
+        }, 450);
+      }
+
+      var sections = document.querySelectorAll("section[data-bg]");
+      var memberCards = document.querySelectorAll(".member-card");
+
+      if ("IntersectionObserver" in window) {
+        var sectionObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                document.body.style.backgroundColor =
+                  entry.target.getAttribute("data-bg");
+              }
+            });
+          },
+          { threshold: 0.35 },
+        );
+
+        sections.forEach(function (sec) {
+          sectionObserver.observe(sec);
+        });
+
+        var cardObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry, index) {
+              if (entry.isIntersecting) {
+                setTimeout(
+                  function () {
+                    entry.target.classList.add("visible");
+                  },
+                  (index % 3) * 120,
+                );
+                cardObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 },
+        );
+
+        memberCards.forEach(function (card) {
+          cardObserver.observe(card);
+        });
+      } else {
+        memberCards.forEach(function (card) {
+          card.classList.add("visible");
+        });
+      }
+
+      function revealGift(btn) {
+        var revealBox = btn.nextElementSibling;
+        if (!revealBox || revealBox.style.display === "block") return;
+
+        revealBox.style.display = "block";
+        btn.textContent = "✨ CONGRATULATIONS";
+        btn.style.borderStyle = "solid";
+
+        var rect = btn.getBoundingClientRect();
+        triggerConfetti({
+          particleCount: 45,
+          spread: 60,
+          origin: {
+            x: (rect.left + rect.width / 2) / window.innerWidth,
+            y: rect.top / window.innerHeight,
+          },
+        });
+      }
+
+      var targetDate = new Date("January 1, 2027 00:00:00").getTime();
+
+      function updateCountdown() {
+        var now = new Date().getTime();
+        var diff = targetDate - now;
+        var countdownEl = document.getElementById("countdown");
+        if (!countdownEl) return;
+
+        if (diff <= 0) {
+          countdownEl.innerHTML =
+            '<h3 class="gold-gradient" style="font-size:1.8rem;">🎉 Happy New Year 2027, Mi Familia! 🎉</h3>';
+          return;
+        }
+
+        var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        var mins = Math.floor((diff / 1000 / 60) % 60);
+        var secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("cd-hours").textContent = String(
+          hours,
+        ).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("cd-secs").textContent = String(secs).padStart(
+          2,
+          "0",
+        );
+      }
+
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      function fireCelebration() {
+        triggerConfetti({
+          particleCount: 120,
+          spread: 100,
+          origin: { y: 0.7 },
+        });
+        setTimeout(function () {
+          triggerConfetti({
+            particleCount: 80,
+            angle: 60,
+            spread: 70,
+            origin: { x: 0 },
+          });
+          triggerConfetti({
+            particleCount: 80,
+            angle: 120,
+            spread: 70,
+            origin: { x: 1 },
+          });
+        }, 250);
+      }
+
+      (function () {
+        var canvas = document.getElementById("snow-canvas");
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        var width = (canvas.width = window.innerWidth);
+        var height = (canvas.height = window.innerHeight);
+
+        window.addEventListener("resize", function () {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        var flakes = [];
+        for (var i = 0; i < 55; i++) {
+          flakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.4 + 0.8,
+            d: Math.random() * 0.8 + 0.3,
+          });
+        }
+
+        function drawSnow() {
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+          ctx.beginPath();
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            ctx.moveTo(f.x, f.y);
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            f.y += f.d;
+            f.x += Math.sin(f.y * 0.01) * 0.4;
+            if (f.y > height) {
+              f.y = -5;
+              f.x = Math.random() * width;
+            }
+          }
+          ctx.fill();
+          requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+      })();
+    </script>
+  </body>
+</html>
